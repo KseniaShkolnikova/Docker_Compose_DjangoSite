@@ -1,0 +1,30 @@
+version: '3'
+services:
+  web:
+    restart: always
+    build: .
+    ports:
+      - "8000:8000"  
+    
+
+  db:
+    restart: always
+    image: postgres:13
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=1  
+      - POSTGRES_DB=sushi   
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+
+  adminer: 
+    restart: always
+    image: adminer
+    ports:
+      - "8080:8080" 
+    environment:
+      - ADMINER_DEFAULT_SERVER=db 
+
+volumes:
+  postgres_data:
